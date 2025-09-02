@@ -1,0 +1,7 @@
+.input-control.success input {
+  border-color: green;
+}
+
+.input-control.success .error {
+  display: none;
+}

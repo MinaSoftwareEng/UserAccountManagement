@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %></title>
+  </head>
+  <body>
+    <h1><%= currentUser.username %>'s Account Information</h1>
+    <ul>
+      <li>Email: <%= currentUser.email %></li>
+      <li>Birthdate: <%= currentUser.birthdate.toDateString()%></li>
+      <li>Status: <%= currentUser.status %></li>
+      <li>Created At: <%= currentUser.createdAt.toDateString()%></li>
+    </ul>
+  </body>
+</html>

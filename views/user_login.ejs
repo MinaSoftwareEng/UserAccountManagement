@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%=pageTitle%></title>
+    <link rel="stylesheet" href="formStyle.css">
+  </head>
+  <body>
+    <h1>Login</h1>
+    <form action="/login" method="POST" id="form">
+      <div class="input-control">
+        <label for="email">Enter Your Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Email"
+          required
+        />
+      </div>
+
+      <div class="input-control">
+        <label for="password">Enter Your Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Password"
+          required
+        />
+      </div>
+
+      <div>
+        <label>Show Password</label>
+        <input type="checkbox" name="show-password" />
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <h2><a href="#">Forgot your password?</a></h2>
+    <h2>Don't have an account <a href="/register">Sign up here</a></h2>
+
+    <script src="/script/showPassword.js"></script>
+    <script src="/script/formValidation.js"></script>
+
+  </body>
+</html>

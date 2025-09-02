@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %></title>
+  </head>
+  <body>
+    <h1><%= targetUser.username %>'s Account Information</h1>
+    <ul>
+      <li>Email: <%= targetUser.email %></li>
+      <li>Birthdate: <%= targetUser.birthdate ? targetUser.birthdate.toDateString() : 'N/A' %></li>
+      <li>Status: <%= targetUser.status %></li>
+      <li>Created At: <%= targetUser.createdAt ? targetUser.createdAt.toDateString() : 'N/A' %></li>
+    </ul>
+
+    <% if (currentUser && currentUser.role === 'admin') { %>
+      <p>You are logged in as admin: <%= currentUser.username %></p>
+    <% } %>
+  </body>
+</html>

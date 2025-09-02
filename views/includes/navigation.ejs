@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%=pageTitle%></title>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="logo">Logo</a>
+
+      <ul>
+        <li><a href="/">Home</a></li>
+        <% if(isAdmin) { %>
+        <li><a href="/adminPanel">Admin Page</a></li>
+        <li><a href="/usersList">List of Users</a></li>
+        <% } %> 
+        <% if(isAuthenticated && (isUser || isAdmin)) { %>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/userProfile">Your account information</a></li>
+        <% } %>
+      </ul>
+      <ul class="item-list">
+        <% if(!isAuthenticated) { %>
+        <li class="main-header_item">
+          <a href="/login" class="btn">Login</a>
+        </li>
+        <li class="main-header_item">
+          <a href="/register" class="btn">Register</a>
+        </li>
+        <%} else { %>
+        <form action="/logout" method="POST">
+          <input type="hidden" name="logout" />
+          <button type="submit">Logout</button>
+        </form>
+        <% } %>
+      </ul>
+    </header>
+  </body>
+</html>
